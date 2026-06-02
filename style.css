@@ -364,3 +364,411 @@ body {
     font-size: 24px;
   }
 }
+
+/* ===== Tools Page ===== */
+
+.tools-overview {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-bottom: 64px;
+}
+
+.overview-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e5e1dd;
+  border-radius: 28px;
+  padding: 36px;
+  box-shadow: 0 14px 34px rgba(70, 50, 35, 0.07);
+}
+
+.overview-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.overview-title span {
+  font-size: 28px;
+}
+
+.overview-title h2 {
+  margin: 0;
+  font-size: 34px;
+}
+
+.overview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.overview-item {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.overview-item h3 {
+  margin: 0 0 6px;
+  font-size: 30px;
+}
+
+.overview-item p {
+  margin: 0;
+  font-size: 22px;
+  color: #8a817a;
+}
+
+/* 계산기 영역 */
+
+.calculator-section {
+  margin-bottom: 80px;
+}
+
+.calculator-panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e5e1dd;
+  border-radius: 28px;
+  box-shadow: 0 14px 34px rgba(70, 50, 35, 0.07);
+  overflow: hidden;
+}
+
+.calculator-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 32px 36px;
+  border-bottom: 1px solid #e5e1dd;
+}
+
+.calculator-header h3 {
+  margin: 0 0 6px;
+  font-size: 34px;
+}
+
+.calculator-header p {
+  margin: 0;
+  font-size: 22px;
+  color: #8a817a;
+}
+
+.favorite-btn {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  font-size: 36px;
+  cursor: pointer;
+  color: #8a817a;
+}
+
+.tab-menu {
+  display: flex;
+  border-bottom: 1px solid #e5e1dd;
+}
+
+.tab-btn {
+  padding: 22px 36px;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+  color: #8a817a;
+}
+
+.tab-btn.active {
+  color: #2f2926;
+  font-weight: 700;
+  border-bottom: 4px solid #7a6f69;
+}
+
+.calculator-form {
+  padding: 36px;
+}
+
+.form-group {
+  margin-bottom: 28px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.form-group input {
+  width: 100%;
+  max-width: 520px;
+  height: 60px;
+  padding: 0 18px;
+  border: 1px solid #ddd8d3;
+  border-radius: 16px;
+  font-size: 22px;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #b8aaa2;
+  box-shadow: 0 0 0 4px rgba(122, 111, 105, 0.08);
+}
+
+.result-box {
+  margin-top: 36px;
+  padding: 28px;
+  background-color: #faf7f5;
+  border-radius: 22px;
+}
+
+.result-box h4 {
+  margin: 0 0 12px;
+  font-size: 28px;
+}
+
+.result-box p {
+  margin: 0;
+  font-size: 22px;
+  color: #8a817a;
+}
+
+/* tools page responsive */
+@media (max-width: 1000px) {
+  .tools-overview {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+.favorite-btn.active {
+  color: #f2b400;
+}
+
+.result-box strong {
+  color: #2f2926;
+}
+
+.ruler-preview {
+  margin: 32px 0;
+  padding: 32px;
+  background-color: #faf7f5;
+  border-radius: 22px;
+}
+
+.ruler-line {
+  height: 80px;
+  border-bottom: 4px solid #7a6f69;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 22px;
+  color: #6f625c;
+}
+
+/* ===== Calculator Page 2-column Layout ===== */
+
+.calculator-page-section {
+  margin-bottom: 80px;
+}
+
+.calculator-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+
+.calculator-grid .calculator-panel {
+  width: 100%;
+  min-height: 100%;
+}
+
+.calculator-grid .calculator-form {
+  min-height: 520px;
+}
+
+.calculator-grid .form-group input {
+  max-width: none;
+}
+
+@media (max-width: 1300px) {
+  .calculator-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calculator-grid .calculator-form {
+    min-height: auto;
+  }
+}
+
+/* ===== Mobile Ruler Page ===== */
+
+.ruler-panel {
+  overflow: visible;
+}
+
+.ruler-toolbar {
+  display: flex;
+  gap: 12px;
+  padding: 24px 36px;
+  border-bottom: 1px solid #e5e1dd;
+  flex-wrap: wrap;
+}
+
+.ruler-stage {
+  padding: 36px;
+  overflow: auto;
+  background: #fbfaf8;
+  border-bottom: 1px solid #e5e1dd;
+}
+
+.screen-ruler {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff, #f7f3ef);
+  border: 1px solid #d8d0ca;
+  border-radius: 18px;
+  box-shadow:
+    0 12px 28px rgba(70, 50, 35, 0.08),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+  flex-shrink: 0;
+}
+
+.screen-ruler.horizontal {
+  min-width: 300px;
+  height: 150px;
+}
+
+.screen-ruler.vertical {
+  width: 150px;
+  min-height: 300px;
+}
+
+.ruler-tick {
+  position: absolute;
+  background-color: #3a3430;
+}
+
+.screen-ruler.horizontal .ruler-tick {
+  bottom: 0;
+  width: 1px;
+  height: 24px;
+}
+
+.screen-ruler.horizontal .ruler-tick.middle {
+  height: 42px;
+}
+
+.screen-ruler.horizontal .ruler-tick.major {
+  height: 66px;
+  width: 2px;
+}
+
+.screen-ruler.vertical .ruler-tick {
+  left: 0;
+  width: 24px;
+  height: 1px;
+}
+
+.screen-ruler.vertical .ruler-tick.middle {
+  width: 42px;
+}
+
+.screen-ruler.vertical .ruler-tick.major {
+  width: 66px;
+  height: 2px;
+}
+
+.ruler-tick span {
+  position: absolute;
+  font-size: 18px;
+  font-weight: 600;
+  color: #3a3430;
+}
+
+.screen-ruler.horizontal .ruler-tick span {
+  bottom: 74px;
+  left: -6px;
+}
+
+.screen-ruler.vertical .ruler-tick span {
+  left: 74px;
+  top: -12px;
+}
+
+.ruler-settings .form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ruler-action-btn {
+  margin-top: 12px;
+  height: 52px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 14px;
+  background-color: #7a6f69;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.credit-card-guide {
+  height: 54px;
+  margin-top: 24px;
+  border-radius: 12px;
+  background: rgba(91, 141, 239, 0.18);
+  border: 2px solid rgba(91, 141, 239, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3f65b7;
+  font-size: 18px;
+  font-weight: 700;
+  max-width: 100%;
+  transition: width 0.15s ease;
+}
+
+.calibration-slider {
+  width: 100%;
+  margin-top: 24px;
+}
+
+/* ===== Ruler fullscreen mode ===== */
+
+.ruler-stage:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+  margin: 0;
+  background: linear-gradient(180deg, #faf8f5, #f4f0ea);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: auto;
+}
+
+.ruler-stage:fullscreen .screen-ruler {
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+}
+
+.ruler-stage:fullscreen .screen-ruler.horizontal {
+  height: 100vh;
+}
+
+.ruler-stage:fullscreen .screen-ruler.vertical {
+  width: 100vw;
+}
+
+.ruler-stage:fullscreen .screen-ruler.horizontal .ruler-tick span {
+  bottom: 92px;
+}
+
+.ruler-stage:fullscreen .screen-ruler.vertical .ruler-tick span {
+  left: 92px;
+}

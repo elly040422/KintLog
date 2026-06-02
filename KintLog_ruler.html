@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KintLog - 모바일 자</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar collapsed" id="sidebar">
+      <div class="sidebar-top">
+        <div class="logo">🧶</div>
+        <span class="logo-text">KnitLog</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn" onclick="location.href='KintLog_main.html'">
+          <span class="nav-icon">🏠</span><span class="nav-text">홈</span>
+        </button>
+        <button class="nav-btn"><span class="nav-icon">🧵</span><span class="nav-text">실 보관함</span></button>
+        <button class="nav-btn"><span class="nav-icon">🥢</span><span class="nav-text">바늘 보관함</span></button>
+        <button class="nav-btn active" onclick="location.href='KintLog_tools.html'">
+          <span class="nav-icon">🧰</span><span class="nav-text">도구</span>
+        </button>
+        <button class="nav-btn"><span class="nav-icon">🗺️</span><span class="nav-text">뜨개방 지도</span></button>
+        <button class="nav-btn"><span class="nav-icon">⚙️</span><span class="nav-text">설정</span></button>
+      </nav>
+
+      <button class="toggle-btn" id="toggleSidebar">
+        <span class="toggle-icon">›</span>
+        <span class="toggle-text">접기</span>
+      </button>
+    </aside>
+
+    <main class="content">
+      <header class="top-header">
+        <div class="search-input-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="도구를 검색하세요">
+        </div>
+      </header>
+
+      <section class="hero-section">
+        <h1>모바일 자</h1>
+        <p>화면 위에서 길이를 확인하고, 카드나 화면 크기로 보정할 수 있어요</p>
+      </section>
+
+      <section class="calculator-section">
+        <div class="section-header">
+          <h2>화면 줄자</h2>
+          <a href="KintLog_tools.html">도구 모음으로 돌아가기</a>
+        </div>
+
+        <div class="calculator-panel ruler-panel">
+          <div class="calculator-header">
+            <div class="tool-icon">📏</div>
+            <div>
+              <h3>모바일 자</h3>
+              <p>cm / inch 전환, 화면 보정, 전체화면을 지원해요</p>
+            </div>
+          </div>
+
+          <div class="ruler-toolbar">
+            <button class="tab-btn active" id="cmBtn">cm</button>
+            <button class="tab-btn" id="inchBtn">inch</button>
+            <button class="tab-btn" id="rotateRulerBtn">가로/세로 전환</button>
+            <button class="tab-btn" id="fullscreenBtn">전체 화면</button>
+          </div>
+
+          <div class="ruler-stage">
+            <div class="screen-ruler horizontal" id="screenRuler"></div>
+          </div>
+
+          <div class="calculator-form ruler-settings">
+
+            <div class="form-group">
+            <label for="rulerLengthInput">자 길이 설정</label>
+            <input id="rulerLengthInput" type="number" min="1" max="100" placeholder="예: 30">
+            <button class="ruler-action-btn" id="applyRulerLengthBtn">길이 적용</button>
+            </div>
+
+            <div class="result-box">
+              <h4>신용카드 보정</h4>
+              <p>실제 신용카드/체크카드를 아래 카드 가이드 위에 올리고, 너비가 맞을 때까지 슬라이더를 조정하세요.</p>
+
+              <div class="credit-card-guide" id="creditCardGuide">
+                <span>85.60mm</span>
+              </div>
+
+              <input class="calibration-slider" id="calibrationSlider" type="range" min="20" max="80" step="0.1">
+            </div>
+
+            <div class="result-box">
+              <h4>현재 보정 상태</h4>
+              <p id="rulerStatus">기본값으로 표시 중입니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

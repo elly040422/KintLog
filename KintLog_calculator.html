@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KintLog - 계산기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar collapsed" id="sidebar">
+      <div class="sidebar-top">
+        <div class="logo">🧶</div>
+        <span class="logo-text">KnitLog</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn" title="홈" onclick="location.href='KintLog_main.html'">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">홈</span>
+        </button>
+
+        <button class="nav-btn" title="실 보관함">
+          <span class="nav-icon">🧵</span>
+          <span class="nav-text">실 보관함</span>
+        </button>
+
+        <button class="nav-btn" title="바늘 보관함">
+          <span class="nav-icon">🥢</span>
+          <span class="nav-text">바늘 보관함</span>
+        </button>
+
+        <button class="nav-btn active" title="도구" onclick="location.href='KintLog_tools.html'">
+          <span class="nav-icon">🧰</span>
+          <span class="nav-text">도구</span>
+        </button>
+
+        <button class="nav-btn" title="뜨개방 지도">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-text">뜨개방 지도</span>
+        </button>
+
+        <button class="nav-btn" title="설정">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">설정</span>
+        </button>
+      </nav>
+
+      <button class="toggle-btn" id="toggleSidebar" title="사이드바 열고 닫기">
+        <span class="toggle-icon">›</span>
+        <span class="toggle-text">접기</span>
+      </button>
+    </aside>
+
+    <main class="content">
+      <header class="top-header">
+        <div class="search-input-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="계산기 도구를 검색하세요">
+        </div>
+      </header>
+
+      <section class="hero-section">
+        <h1>뜨개 계산기</h1>
+        <p>게이지와 실 소요량을 계산해서 뜨개 계획을 더 정확하게 세워요</p>
+      </section>
+
+      <section class="calculator-page-section">
+        <div class="section-header">
+          <h2>계산기 도구</h2>
+          <a href="KintLog_tools.html">도구 모음으로 돌아가기</a>
+        </div>
+
+        <div class="calculator-grid">
+          <div class="calculator-panel">
+            <div class="calculator-header">
+              <div class="tool-icon">🧮</div>
+              <div>
+                <h3>게이지 계산기</h3>
+                <p>10cm 샘플 게이지 기반</p>
+              </div>
+              <button class="favorite-btn" id="favoriteButton" title="즐겨찾기">☆</button>
+            </div>
+
+            <div class="tab-menu">
+              <button class="tab-btn active" data-tab="stitch">코 수 계산</button>
+              <button class="tab-btn" data-tab="row">단 수 계산</button>
+            </div>
+
+            <div class="calculator-form" id="stitchPanel">
+              <div class="form-group">
+                <label for="stitchGauge">게이지 (10cm당 코 수)</label>
+                <input id="stitchGauge" type="number" placeholder="예: 20">
+              </div>
+
+              <div class="form-group">
+                <label for="targetWidth">원하는 너비(cm)</label>
+                <input id="targetWidth" type="number" placeholder="예: 45">
+              </div>
+
+              <div class="result-box">
+                <h4>계산 결과</h4>
+                <p id="stitchResult">입력값을 넣으면 필요한 코 수가 여기에 표시됩니다.</p>
+              </div>
+            </div>
+
+            <div class="calculator-form hidden" id="rowPanel">
+              <div class="form-group">
+                <label for="rowGauge">게이지 (10cm당 단 수)</label>
+                <input id="rowGauge" type="number" placeholder="예: 28">
+              </div>
+
+              <div class="form-group">
+                <label for="targetHeight">원하는 길이(cm)</label>
+                <input id="targetHeight" type="number" placeholder="예: 60">
+              </div>
+
+              <div class="result-box">
+                <h4>계산 결과</h4>
+                <p id="rowResult">입력값을 넣으면 필요한 단 수가 여기에 표시됩니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="calculator-panel">
+            <div class="calculator-header">
+              <div class="tool-icon">🧶</div>
+              <div>
+                <h3>실 소요량 계산기</h3>
+                <p>작품에 필요한 실의 비용과 무게를 정리해요</p>
+              </div>
+            </div>
+
+            <div class="calculator-form">
+              <div class="form-group">
+                <label for="yarnPrice">실 1볼 가격</label>
+                <input id="yarnPrice" type="number" placeholder="예: 8000">
+              </div>
+
+              <div class="form-group">
+                <label for="yarnCount">필요한 볼 수</label>
+                <input id="yarnCount" type="number" placeholder="예: 6">
+              </div>
+
+              <div class="result-box">
+                <h4>계산 결과</h4>
+                <p id="yarnResult">입력값을 넣으면 예상 총 비용이 여기에 표시됩니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
