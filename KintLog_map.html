@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KintLog - 뜨개방 지도</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script
+    src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=YOUR_KAKAO_JAVASCRIPT_KEY&libraries=services&autoload=false">
+  </script>
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar collapsed" id="sidebar">
+      <div class="sidebar-top">
+        <div class="logo">🧶</div>
+        <span class="logo-text">KnitLog</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn" onclick="location.href='KintLog_main.html'">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">홈</span>
+        </button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_yarn.html'">
+          <span class="nav-icon">🧵</span>
+          <span class="nav-text">실 보관함</span>
+        </button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_needles.html'">
+          <span class="nav-icon">🥢</span>
+          <span class="nav-text">바늘 보관함</span>
+        </button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_tools.html'">
+          <span class="nav-icon">🧰</span>
+          <span class="nav-text">뜨개 도구</span>
+        </button>
+
+        <button class="nav-btn active" onclick="location.href='KintLog_map.html'">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-text">뜨개방 지도</span>
+        </button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_settings.html'">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">설정</span>
+        </button>
+      </nav>
+
+      <button class="toggle-btn" id="toggleSidebar">
+        <span class="toggle-icon">›</span>
+        <span class="toggle-text">접기</span>
+      </button>
+    </aside>
+
+    <main class="content">
+      <section class="hero-section">
+        <h1>뜨개방 지도</h1>
+        <p>주변 뜨개 매장을 찾고, 자주 가는 매장을 즐겨찾기에 저장해요</p>
+      </section>
+
+      <section class="map-page-section">
+        <div class="map-control-panel">
+          <div class="map-search-row">
+            <div class="search-input-wrapper map-search-input">
+              <span class="search-icon">🔍</span>
+              <input id="mapSearchInput" type="text" placeholder="뜨개방 이름 또는 지역 검색">
+            </div>
+
+            <button class="map-action-btn" id="mapSearchBtn">검색</button>
+            <button class="map-sub-btn" id="nearbyYarnShopBtn">내 주변</button>
+            <button class="map-sub-btn" id="showFavoriteShopBtn">즐겨찾기만</button>
+          </div>
+
+          <p class="map-guide-text">
+            예: 바늘이야기, 스토키넷 서울, 앵콜스
+          </p>
+        </div>
+
+        <div class="map-layout-grid">
+          <div class="map-card">
+            <div id="kintlogMap"></div>
+          </div>
+
+          <aside class="map-result-card">
+            <div class="overview-title">
+              <span>📍</span>
+              <h2>검색 결과</h2>
+            </div>
+
+            <div class="map-result-list" id="mapResultList">
+              <p class="empty-text">검색어를 입력하거나 내 주변 버튼을 눌러보세요.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -16,32 +16,32 @@
       </div>
 
       <nav class="sidebar-nav">
-        <button class="nav-btn active" title="홈">
+        <button class="nav-btn active" onclick="location.href='KintLog_main.html'">
           <span class="nav-icon">🏠</span>
           <span class="nav-text">홈</span>
         </button>
 
-        <button class="nav-btn" title="실 보관함">
+        <button class="nav-btn" onclick="location.href='KintLog_yarn.html'">
           <span class="nav-icon">🧵</span>
           <span class="nav-text">실 보관함</span>
         </button>
 
-        <button class="nav-btn" title="바늘 보관함">
+        <button class="nav-btn" onclick="location.href='KintLog_needles.html'">
           <span class="nav-icon">🥢</span>
           <span class="nav-text">바늘 보관함</span>
         </button>
 
-        <button class="nav-btn" title="도구">
+        <button class="nav-btn" onclick="location.href='KintLog_tools.html'">
           <span class="nav-icon">🧰</span>
-          <span class="nav-text">도구</span>
+          <span class="nav-text">뜨개 도구</span>
         </button>
 
-        <button class="nav-btn" title="뜨개방 지도">
+        <button class="nav-btn" onclick="location.href='KintLog_map.html'">
           <span class="nav-icon">🗺️</span>
           <span class="nav-text">뜨개방 지도</span>
         </button>
 
-        <button class="nav-btn" title="설정">
+        <button class="nav-btn" onclick="location.href='KintLog_settings.html'">
           <span class="nav-icon">⚙️</span>
           <span class="nav-text">설정</span>
         </button>
@@ -54,13 +54,6 @@
     </aside>
 
     <main class="content">
-      <header class="top-header">
-        <div class="search-input-wrapper">
-            <span class="search-icon">🔍</span>
-            <input type="text" placeholder="검색어를 입력하세요">
-        </div>
-      </header>
-
       <section class="hero-section">
         <h1>뜨개질 작업 공간</h1>
         <p>편리한 도구와 유틸리티로 우리 모두 뜨친자가 되어보아요</p>
@@ -69,29 +62,29 @@
       <section class="quick-access">
         <div class="section-header">
           <h2>빠른 액세스</h2>
-          <a href="KintLog_tools.html">모든 뜨개 계산기 보기</a>
+          <a href="KintLog_tools.html">모든 뜨개 도구 보기</a>
         </div>
 
         <div class="card-container">
-          <div class="tool-card">
+          <div class="tool-card" onclick="openTool('gauge')">
             <div class="tool-icon">🧮</div>
             <h3>게이지 계산기</h3>
             <p>코와 단 수를 계산할 수 있어요</p>
           </div>
 
-          <div class="tool-card">
+          <div class="tool-card" onclick="openTool('ruler')">
             <div class="tool-icon">📏</div>
             <h3>모바일 줄자</h3>
             <p>화면에 맞춰서 길이가 변동되는 줄자입니다</p>
           </div>
 
-          <div class="tool-card">
+          <div class="tool-card" onclick="openTool('yarnCost')">
             <div class="tool-icon">🧶</div>
             <h3>실 소요량 계산기</h3>
             <p>예상되는 작품의 가격과 무게를 계산합니다</p>
           </div>
 
-          <div class="tool-card">
+          <div class="tool-card" onclick="openTool('map')">
             <div class="tool-icon">🗺️</div>
             <h3>뜨개방 지도</h3>
             <p>주변 뜨개 매장을 찾아보세요</p>
@@ -105,47 +98,19 @@
           <a href="KintLog_tools.html">전체 보기</a>
         </div>
 
-        <div class="recent-list">
-          <div class="recent-item">
-            <div class="tool-icon">🧶</div>
-            <div>
-              <h3>실 비용 계산기</h3>
-              <p class="last-used-time">1일 전</p>
-            </div>
-          </div>
-
-          <div class="recent-item">
-            <div class="tool-icon">🧮</div>
-            <div>
-              <h3>게이지 계산기</h3>
-              <p class="last-used-time">2시간 전</p>
-            </div>
-          </div>
-
-          <div class="recent-item">
-            <div class="tool-icon">📏</div>
-            <div>
-              <h3>모바일 줄자</h3>
-              <p class="last-used-time">3일 전</p>
-            </div>
-          </div>
+        <div class="recent-list" id="mainRecentToolList">
+          <p class="empty-text">아직 사용한 도구가 없어요.</p>
         </div>
       </section>
 
       <section class="favorite-yarn">
         <div class="section-header">
           <h2>즐겨찾는 실</h2>
-          <a href="#">전체 보기</a>
+          <a href="KintLog_yarn.html">전체 보기</a>
         </div>
 
-        <div class="yarn-list">
-          <div class="yarn-item">
-            <div class="yarn-icon">🧶</div>
-            <div>
-              <h3>로즈 핑크 메리노</h3>
-              <p>자주 사용하는 실</p>
-            </div>
-          </div>
+        <div class="yarn-list" id="mainFavoriteYarnList">
+          <p class="empty-text">아직 즐겨찾기한 실이 없어요.</p>
         </div>
       </section>
     </main>

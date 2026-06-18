@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KintLog - 바늘 보관함</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar collapsed" id="sidebar">
+      <div class="sidebar-top">
+        <div class="logo">🧶</div>
+        <span class="logo-text">KnitLog</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn" onclick="location.href='KintLog_main.html'">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">홈</span>
+        </button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_yarn.html'">
+          <span class="nav-icon">🧵</span>
+          <span class="nav-text">실 보관함</span>
+        </button>
+
+        <button class="nav-btn active" onclick="location.href='KintLog_needles.html'">
+          <span class="nav-icon">🥢</span>
+          <span class="nav-text">바늘 보관함</span>
+        </button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_tools.html'">
+          <span class="nav-icon">🧰</span>
+          <span class="nav-text">뜨개 도구</span>
+        </button>
+
+        <button class="nav-btn">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-text">뜨개방 지도</span>
+        </button>
+
+        <button class="nav-btn">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">설정</span>
+        </button>
+      </nav>
+
+      <button class="toggle-btn" id="toggleSidebar">
+        <span class="toggle-icon">›</span>
+        <span class="toggle-text">접기</span>
+      </button>
+    </aside>
+
+    <main class="content">
+      <header class="top-header">
+        <div class="search-input-wrapper search-with-button">
+            <span class="search-icon">🔍</span>
+            <input id="needleSearchInput" type="text" placeholder="바늘 이름, 브랜드, 종류, 호수, 길이 검색...">
+            <button class="search-submit-btn" id="needleSearchBtn">검색</button>
+        </div>
+      </header>
+
+      <section class="hero-section">
+        <h1>바늘 보관함</h1>
+        <p>가지고 있는 바늘의 종류, 호수, 길이, 재질을 정리해요</p>
+      </section>
+
+      <section class="tools-overview">
+        <div class="overview-card">
+          <div class="overview-title">
+            <span>🥢</span>
+            <h2>보유 바늘 요약</h2>
+          </div>
+
+          <div class="overview-list">
+            <div class="overview-item">
+              <div class="tool-icon">📦</div>
+              <div>
+                <h3 id="totalNeedleTypes">0개</h3>
+                <p>등록된 바늘 수</p>
+              </div>
+            </div>
+
+            <div class="overview-item">
+              <div class="tool-icon">📏</div>
+              <div>
+                <h3 id="totalNeedleSizes">0종</h3>
+                <p>보유 중인 호수 종류</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview-card">
+          <div class="overview-title">
+            <span>⭐</span>
+            <h2>즐겨찾기</h2>
+          </div>
+
+          <div class="overview-list" id="favoriteNeedleList">
+            <p class="empty-text">아직 즐겨찾기한 바늘이 없어요.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-access needle-list-section" id="needleListSection">
+        <div class="section-header needle-list-header">
+          <h2>내 바늘 목록</h2>
+          <button class="add-yarn-btn" id="openNeedleFormBtn">바늘 추가하기</button>
+        </div>
+
+        <div class="yarn-filter-panel">
+          <div class="filter-row" id="needleTypeFilterRow">
+            <span class="filter-label">바늘 종류</span>
+          </div>
+
+          <div class="filter-row" id="needleSizeFilterRow">
+            <span class="filter-label">바늘 호수</span>
+          </div>
+
+          <div class="filter-row" id="needleMaterialFilterRow">
+            <span class="filter-label">재질</span>
+          </div>
+
+          <div class="filter-row" id="needleLengthFilterRow">
+            <span class="filter-label">길이</span>
+            </div>
+
+            <div class="filter-row" id="needleBrandFilterRow">
+            <span class="filter-label">브랜드</span>
+            </div>
+        </div>
+
+        <form class="yarn-form hidden" id="needleForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="needleName">바늘 이름</label>
+              <input id="needleName" type="text" placeholder="예: 니트프로 진저 조립식">
+            </div>
+
+            <div class="form-group">
+                <label for="needleBrand">브랜드</label>
+                <input id="needleBrand" type="text" placeholder="예: KnitPro, ChiaoGoo">
+            </div>
+
+            <div class="form-group">
+              <label for="needleType">바늘 종류</label>
+              <input id="needleType" type="text" placeholder="예: 조립식, 줄바늘, 장갑바늘">
+            </div>
+
+            <div class="form-group">
+              <label for="needleSize">바늘 호수</label>
+              <input id="needleSize" type="text" placeholder="예: 3.5mm, 4.0mm">
+            </div>
+
+            <div class="form-group">
+              <label for="needleLength">길이</label>
+              <input id="needleLength" type="text" placeholder="예: 80cm, 100cm, 13cm 팁">
+            </div>
+
+            <div class="form-group">
+              <label for="needleMaterial">재질</label>
+              <input id="needleMaterial" type="text" placeholder="예: 나무, 금속, 대나무">
+            </div>
+
+            <div class="form-group">
+              <label for="needleStatus">상태</label>
+              <input id="needleStatus" type="text" placeholder="예: 보유중, 대여중, 분실">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="needleMemo">메모</label>
+            <input id="needleMemo" type="text" placeholder="예: 가디건 뜰 때 자주 사용">
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="form-save-btn">저장하기</button>
+            <button type="button" class="cancel-btn" id="closeNeedleFormBtn">취소</button>
+          </div>
+        </form>
+
+        <div class="card-container needle-card-container" id="needleCardContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

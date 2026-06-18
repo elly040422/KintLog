@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KintLog - 실 보관함</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar collapsed" id="sidebar">
+      <div class="sidebar-top">
+        <div class="logo">🧶</div>
+        <span class="logo-text">KnitLog</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn" onclick="location.href='KintLog_main.html'">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">홈</span>
+        </button>
+
+        <button class="nav-btn active" onclick="location.href='KintLog_yarn.html'">
+          <span class="nav-icon">🧵</span>
+          <span class="nav-text">실 보관함</span>
+        </button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_needles.html'">
+          <span class="nav-icon">🥢</span>
+          <span class="nav-text">바늘 보관함</span>
+        </button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_tools.html'">
+          <span class="nav-icon">🧰</span>
+          <span class="nav-text">뜨개 도구</span>
+        </button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_map.html'">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-text">뜨개방 지도</span>
+        </button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_settings.html'">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">설정</span>
+        </button>
+      </nav>
+
+      <button class="toggle-btn" id="toggleSidebar">
+        <span class="toggle-icon">›</span>
+        <span class="toggle-text">접기</span>
+      </button>
+    </aside>
+
+    <main class="content">
+      <header class="top-header">
+        <div class="search-input-wrapper search-with-button">
+          <span class="search-icon">🔍</span>
+
+          <input
+            id="yarnSearchInput"
+            type="text"
+            placeholder="실 이름, 브랜드, 색상 검색..."
+          >
+
+          <button
+            class="search-submit-btn"
+            id="yarnSearchBtn"
+            type="button"
+          >
+            검색
+          </button>
+        </div>
+      </header>
+
+      <section class="hero-section">
+        <h1>실 보관함</h1>
+        <p>실의 브랜드, 색상, 수량, 굵기, 게이지, 권장 바늘을 정리해요</p>
+      </section>
+
+      <section class="tools-overview">
+        <div class="overview-card">
+          <div class="overview-title">
+            <span>🧵</span>
+            <h2>보유 실 요약</h2>
+          </div>
+
+          <div class="overview-list">
+            <div class="overview-item">
+              <div class="tool-icon">📦</div>
+              <div>
+                <h3 id="totalYarnTypes">0종</h3>
+                <p>등록된 실 종류</p>
+              </div>
+            </div>
+
+            <div class="overview-item">
+              <div class="tool-icon">🧶</div>
+              <div>
+                <h3 id="totalYarnBalls">0볼</h3>
+                <p>전체 보유 수량</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview-card">
+          <div class="overview-title">
+            <span>⭐</span>
+            <h2>즐겨찾기</h2>
+          </div>
+
+          <div class="overview-list" id="favoriteYarnList">
+            <p class="empty-text">아직 즐겨찾기한 실이 없어요.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-access yarn-list-section" id="yarnListSection">
+
+        
+
+        <div class="section-header yarn-list-header">
+          <h2>내 실 목록</h2>
+          <button class="add-yarn-btn" id="openYarnFormBtn">실 추가하기</button>
+        </div>
+
+        <div class="yarn-filter-panel">
+          <div class="filter-row" id="shapeFilterRow">
+            <span class="filter-label">실 형태</span>
+          </div>
+
+          <div class="filter-row" id="categoryFilterRow">
+            <span class="filter-label">실 분류</span>
+          </div>
+
+          <div class="filter-row" id="weightFilterRow">
+            <span class="filter-label">실 굵기</span>
+          </div>
+        </div>
+
+        <form class="yarn-form hidden" id="yarnForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="yarnName">실 이름</label>
+              <input id="yarnName" type="text" placeholder="예: 로즈 핑크 메리노">
+            </div>
+
+            <div class="form-group">
+              <label for="yarnBrand">브랜드</label>
+              <input id="yarnBrand" type="text" placeholder="예: Sandnes Garn">
+            </div>
+
+            <div class="form-group">
+              <label for="yarnColor">색상</label>
+              <input id="yarnColor" type="text" placeholder="예: Rose Pink">
+            </div>
+
+            <div class="form-group">
+              <label for="yarnAmount">수량</label>
+              <input id="yarnAmount" type="number" placeholder="예: 5">
+            </div>
+
+            <div class="form-group">
+              <label for="yarnWeight">실 굵기</label>
+              <input id="yarnWeight" type="text" placeholder="예: DK, Worsted, 4ply">
+            </div>
+
+            <div class="form-group">
+              <label for="yarnGauge">내 게이지</label>
+              <input id="yarnGauge" type="text" placeholder="예: 20코 28단 / 10cm">
+            </div>
+
+            <div class="form-group">
+              <label for="yarnNeedle">권장 바늘</label>
+              <input id="yarnNeedle" type="text" placeholder="예: 3.5mm ~ 4.0mm">
+            </div>
+
+            <div class="form-group">
+              <label for="yarnShapeTag">실 형태 태그</label>
+              <input id="yarnShapeTag" type="text" placeholder="예: 콘사, 타래실, 볼실">
+            </div>
+
+            <div class="form-group">
+                <label for="yarnSeasonTag">실 분류 태그</label>
+                <input id="yarnSeasonTag" type="text" placeholder="예: 여름용, 겨울용, 손염색">
+            </div>
+            </div>
+
+          <div class="form-group">
+            <label for="yarnMemo">메모</label>
+            <input id="yarnMemo" type="text" placeholder="예: 아마 담요용">
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="form-save-btn">저장하기</button>
+            <button type="button" class="cancel-btn" id="closeYarnFormBtn">취소</button>
+          </div>
+        </form>
+
+        <div class="card-container yarn-card-container" id="yarnCardContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

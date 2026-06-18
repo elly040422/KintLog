@@ -17,15 +17,34 @@
 
       <nav class="sidebar-nav">
         <button class="nav-btn" onclick="location.href='KintLog_main.html'">
-          <span class="nav-icon">🏠</span><span class="nav-text">홈</span>
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">홈</span>
         </button>
-        <button class="nav-btn"><span class="nav-icon">🧵</span><span class="nav-text">실 보관함</span></button>
-        <button class="nav-btn"><span class="nav-icon">🥢</span><span class="nav-text">바늘 보관함</span></button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_yarn.html'">
+          <span class="nav-icon">🧵</span>
+          <span class="nav-text">실 보관함</span>
+        </button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_needles.html'">
+          <span class="nav-icon">🥢</span>
+          <span class="nav-text">바늘 보관함</span>
+        </button>
+
         <button class="nav-btn active" onclick="location.href='KintLog_tools.html'">
-          <span class="nav-icon">🧰</span><span class="nav-text">도구</span>
+          <span class="nav-icon">🧰</span>
+          <span class="nav-text">뜨개 도구</span>
         </button>
-        <button class="nav-btn"><span class="nav-icon">🗺️</span><span class="nav-text">뜨개방 지도</span></button>
-        <button class="nav-btn"><span class="nav-icon">⚙️</span><span class="nav-text">설정</span></button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_map.html'">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-text">뜨개방 지도</span>
+        </button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_settings.html'">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">설정</span>
+        </button>
       </nav>
 
       <button class="toggle-btn" id="toggleSidebar">
@@ -35,13 +54,7 @@
     </aside>
 
     <main class="content">
-      <header class="top-header">
-        <div class="search-input-wrapper">
-          <span class="search-icon">🔍</span>
-          <input type="text" placeholder="도구를 검색하세요">
-        </div>
-      </header>
-
+      
       <section class="hero-section">
         <h1>모바일 자</h1>
         <p>화면 위에서 길이를 확인하고, 카드나 화면 크기로 보정할 수 있어요</p>
