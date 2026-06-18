@@ -1,3 +1,24 @@
+// ===== 공통: 설정 적용 =====
+function applyKintLogSettings() {
+  const darkMode = localStorage.getItem("kintlog_dark_mode") === "true";
+  const fontSize = localStorage.getItem("kintlog_font_size") || "normal";
+
+  document.body.classList.toggle("dark-mode", darkMode);
+
+  document.body.classList.remove("font-large", "font-xlarge");
+
+  if (fontSize === "large") {
+    document.body.classList.add("font-large");
+  }
+
+  if (fontSize === "xlarge") {
+    document.body.classList.add("font-xlarge");
+  }
+}
+
+applyKintLogSettings();
+
+
 // ===== 공통: 사이드바 =====
 const sidebar = document.querySelector("#sidebar");
 const toggleButton = document.querySelector("#toggleSidebar");
@@ -1448,4 +1469,39 @@ if (nearbyYarnShopBtn) {
 
 if (showFavoriteShopBtn) {
   showFavoriteShopBtn.addEventListener("click", showFavoriteShopsOnly);
+}
+
+// ===== 설정 페이지 =====
+const darkModeToggle = document.querySelector("#darkModeToggle");
+const fontSizeButtons = document.querySelectorAll(".setting-option-btn[data-font-size]");
+
+if (darkModeToggle) {
+  const savedDarkMode = localStorage.getItem("kintlog_dark_mode") === "true";
+  darkModeToggle.checked = savedDarkMode;
+
+  darkModeToggle.addEventListener("change", () => {
+    localStorage.setItem("kintlog_dark_mode", String(darkModeToggle.checked));
+    applyKintLogSettings();
+  });
+}
+
+if (fontSizeButtons.length > 0) {
+  const savedFontSize = localStorage.getItem("kintlog_font_size") || "normal";
+
+  fontSizeButtons.forEach((button) => {
+    if (button.dataset.fontSize === savedFontSize) {
+      button.classList.add("active");
+    }
+
+    button.addEventListener("click", () => {
+      const selectedSize = button.dataset.fontSize;
+
+      localStorage.setItem("kintlog_font_size", selectedSize);
+
+      fontSizeButtons.forEach((btn) => btn.classList.remove("active"));
+      button.classList.add("active");
+
+      applyKintLogSettings();
+    });
+  });
 }

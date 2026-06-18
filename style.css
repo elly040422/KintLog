@@ -1355,3 +1355,1043 @@ body {
     height: 520px;
   }
 }
+
+/* ===== Settings Page ===== */
+
+.settings-section {
+  width: min(100%, 1180px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+.settings-card,
+.settings-preview-card {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e5e1dd;
+  border-radius: 28px;
+  padding: 34px 38px;
+  box-shadow: 0 14px 34px rgba(70, 50, 35, 0.07);
+}
+
+.settings-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+}
+
+.settings-card h2,
+.settings-preview-card h2 {
+  margin: 0 0 10px;
+  font-size: 34px;
+  line-height: 1.25;
+}
+
+.settings-card p,
+.settings-preview-card p {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.6;
+  color: #8a817a;
+}
+
+.settings-preview-card .map-action-btn {
+  margin-top: 18px;
+}
+
+/* Settings Switch */
+
+.switch {
+  position: relative;
+  width: 88px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  display: none;
+}
+
+.switch-slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background-color: #ddd8d3;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.switch-slider::before {
+  content: "";
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  left: 5px;
+  top: 5px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+}
+
+.switch input:checked + .switch-slider {
+  background-color: #7a6f69;
+}
+
+.switch input:checked + .switch-slider::before {
+  transform: translateX(40px);
+}
+
+/* Settings Font Buttons */
+
+.font-size-options {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.setting-option-btn {
+  height: 52px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 999px;
+  background-color: #eee8e3;
+  color: #3a3430;
+  font-size: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.setting-option-btn:hover {
+  transform: translateY(-2px);
+}
+
+.setting-option-btn.active {
+  background-color: #7a6f69;
+  color: #ffffff;
+}
+
+/* ===== Font Size Modes ===== */
+/* 제목(h1, h2, h3)은 고정하고, 본문/버튼/입력/리스트 텍스트만 단계적으로 키웁니다. */
+
+body.font-large .hero-section p {
+  font-size: 34px;
+}
+
+body.font-xlarge .hero-section p {
+  font-size: 36px;
+}
+
+body.font-large .tool-card p,
+body.font-large .last-used-time,
+body.font-large .yarn-item p,
+body.font-large .overview-item p,
+body.font-large .empty-text,
+body.font-large .calculator-header p,
+body.font-large .result-box p,
+body.font-large .map-guide-text,
+body.font-large .settings-card p,
+body.font-large .settings-preview-card p {
+  font-size: 24px;
+}
+
+body.font-xlarge .tool-card p,
+body.font-xlarge .last-used-time,
+body.font-xlarge .yarn-item p,
+body.font-xlarge .overview-item p,
+body.font-xlarge .empty-text,
+body.font-xlarge .calculator-header p,
+body.font-xlarge .result-box p,
+body.font-xlarge .map-guide-text,
+body.font-xlarge .settings-card p,
+body.font-xlarge .settings-preview-card p {
+  font-size: 26px;
+}
+
+body.font-large .map-place-item p {
+  font-size: 20px;
+}
+
+body.font-xlarge .map-place-item p {
+  font-size: 22px;
+}
+
+body.font-large .search-input-wrapper input,
+body.font-large .form-group input {
+  font-size: 24px;
+}
+
+body.font-xlarge .search-input-wrapper input,
+body.font-xlarge .form-group input {
+  font-size: 26px;
+}
+
+body.font-large .map-action-btn,
+body.font-large .map-sub-btn,
+body.font-large .form-save-btn,
+body.font-large .cancel-btn,
+body.font-large .add-yarn-btn,
+body.font-large .ruler-action-btn,
+body.font-large .search-submit-btn,
+body.font-large .setting-option-btn,
+body.font-large .tab-btn {
+  font-size: 23px;
+}
+
+body.font-xlarge .map-action-btn,
+body.font-xlarge .map-sub-btn,
+body.font-xlarge .form-save-btn,
+body.font-xlarge .cancel-btn,
+body.font-xlarge .add-yarn-btn,
+body.font-xlarge .ruler-action-btn,
+body.font-xlarge .search-submit-btn,
+body.font-xlarge .setting-option-btn,
+body.font-xlarge .tab-btn {
+  font-size: 25px;
+}
+
+body.font-large .filter-btn,
+body.font-large .map-favorite-btn,
+body.font-large .map-link-btn,
+body.font-large .yarn-edit-btn,
+body.font-large .yarn-delete-btn,
+body.font-large .needle-edit-btn,
+body.font-large .needle-delete-btn,
+body.font-large .yarn-tag {
+  font-size: 19px;
+}
+
+body.font-xlarge .filter-btn,
+body.font-xlarge .map-favorite-btn,
+body.font-xlarge .map-link-btn,
+body.font-xlarge .yarn-edit-btn,
+body.font-xlarge .yarn-delete-btn,
+body.font-xlarge .needle-edit-btn,
+body.font-xlarge .needle-delete-btn,
+body.font-xlarge .yarn-tag {
+  font-size: 20px;
+}
+
+body.font-large .form-group label,
+body.font-large .filter-label {
+  font-size: 25px;
+}
+
+body.font-xlarge .form-group label,
+body.font-xlarge .filter-label {
+  font-size: 26px;
+}
+
+/* ===== Dark Mode ===== */
+
+body.dark-mode {
+  background: linear-gradient(180deg, #24201d, #171412);
+  color: #f5f0eb;
+}
+
+body.dark-mode .sidebar,
+body.dark-mode .tool-card,
+body.dark-mode .overview-card,
+body.dark-mode .calculator-panel,
+body.dark-mode .recent-list,
+body.dark-mode .yarn-list,
+body.dark-mode .yarn-form,
+body.dark-mode .settings-card,
+body.dark-mode .settings-preview-card,
+body.dark-mode .map-control-panel,
+body.dark-mode .map-card,
+body.dark-mode .map-result-card,
+body.dark-mode .map-place-item,
+body.dark-mode .yarn-filter-panel,
+body.dark-mode .result-box {
+  background: rgba(48, 42, 38, 0.96);
+  border-color: #5a514b;
+  color: #f5f0eb;
+}
+
+body.dark-mode .sidebar {
+  background-color: #211d1a;
+}
+
+body.dark-mode .logo {
+  background-color: #8f8178;
+}
+
+body.dark-mode .nav-btn,
+body.dark-mode .toggle-btn {
+  color: #f5f0eb;
+}
+
+body.dark-mode .nav-btn:hover,
+body.dark-mode .nav-btn.active,
+body.dark-mode .toggle-btn:hover {
+  background-color: #3a332f;
+}
+
+body.dark-mode input,
+body.dark-mode .search-input-wrapper input,
+body.dark-mode .form-group input {
+  background-color: #211d1a;
+  color: #f5f0eb;
+  border-color: #5a514b;
+}
+
+body.dark-mode input::placeholder {
+  color: #b7aaa2;
+}
+
+body.dark-mode p,
+body.dark-mode .hero-section p,
+body.dark-mode .tool-card p,
+body.dark-mode .overview-item p,
+body.dark-mode .empty-text,
+body.dark-mode .settings-card p,
+body.dark-mode .settings-preview-card p,
+body.dark-mode .map-guide-text,
+body.dark-mode .map-place-item p,
+body.dark-mode .calculator-header p,
+body.dark-mode .result-box p {
+  color: #c9beb6;
+}
+
+body.dark-mode .map-action-btn,
+body.dark-mode .form-save-btn,
+body.dark-mode .add-yarn-btn,
+body.dark-mode .ruler-action-btn,
+body.dark-mode .search-submit-btn {
+  background-color: #8f8178;
+  color: #ffffff;
+}
+
+body.dark-mode .map-action-btn:hover,
+body.dark-mode .form-save-btn:hover,
+body.dark-mode .add-yarn-btn:hover,
+body.dark-mode .ruler-action-btn:hover,
+body.dark-mode .search-submit-btn:hover {
+  background-color: #7f7068;
+}
+
+body.dark-mode .map-sub-btn,
+body.dark-mode .setting-option-btn,
+body.dark-mode .cancel-btn,
+body.dark-mode .tab-btn {
+  background-color: #3a332f;
+  color: #f5f0eb;
+}
+
+/* 다크모드 필터: 실 목록/바늘 목록의 왼쪽 필터 이름과 버튼 가독성 보정 */
+body.dark-mode .filter-label {
+  color: #f1e7dc;
+}
+
+body.dark-mode .filter-btn {
+  background-color: #3f3732;
+  color: #efe5dc;
+}
+
+body.dark-mode .setting-option-btn.active,
+body.dark-mode .tab-btn.active,
+body.dark-mode .filter-btn.active,
+body.dark-mode .filter-btn:hover {
+  background-color: #a5968d;
+  color: #ffffff;
+}
+
+body.dark-mode .map-favorite-btn {
+  background-color: #4a3b22;
+  color: #ffd98b;
+}
+
+body.dark-mode .map-link-btn,
+body.dark-mode .yarn-edit-btn,
+body.dark-mode .needle-edit-btn {
+  background-color: #293345;
+  color: #adc8ff;
+}
+
+body.dark-mode .yarn-delete-btn,
+body.dark-mode .needle-delete-btn {
+  background-color: #4a2f2a;
+  color: #ffb6a7;
+}
+
+body.dark-mode .tool-icon,
+body.dark-mode .yarn-icon {
+  background: linear-gradient(145deg, #36302c, #28231f);
+}
+
+body.dark-mode .screen-ruler {
+  background: linear-gradient(180deg, #2f2925, #241f1c);
+  border-color: #5a514b;
+}
+
+body.dark-mode .ruler-tick,
+body.dark-mode .screen-ruler .ruler-tick {
+  background-color: #f5f0eb;
+}
+
+body.dark-mode .ruler-tick span {
+  color: #f5f0eb;
+}
+
+@media (max-width: 850px) {
+  .settings-section {
+    width: 100%;
+  }
+
+  .settings-card {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
+  }
+
+  .font-size-options {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .settings-card,
+  .settings-preview-card {
+    padding: 28px;
+  }
+
+  .font-size-options {
+    width: 100%;
+  }
+
+  .setting-option-btn {
+    flex: 1;
+    padding: 0 14px;
+  }
+}
+
+/* =========================================================
+   Mobile Layout Polish
+   - 핸드폰 화면 전용 최종 보정
+   - 데스크탑 디자인은 유지하고, 600px 이하에서만 적용
+   ========================================================= */
+
+@media (max-width: 600px) {
+  body {
+    background: linear-gradient(180deg, #faf8f5, #f4f0ea);
+  }
+
+  .layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* 모바일 사이드바: 더 얇고 미니멀하게 */
+  .sidebar,
+  .sidebar.collapsed {
+    width: 56px;
+    min-width: 56px;
+    height: 100vh;
+    padding: 12px 6px;
+    border-right: 1px solid #e7e0da;
+  }
+
+  .sidebar-top {
+    margin-bottom: 18px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    font-size: 18px;
+  }
+
+  .logo-text,
+  .nav-text,
+  .toggle-text {
+    display: none !important;
+  }
+
+  .sidebar-nav {
+    gap: 8px;
+  }
+
+  .nav-btn,
+  .toggle-btn,
+  .sidebar.collapsed .nav-btn,
+  .sidebar.collapsed .toggle-btn {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 12px;
+    justify-content: center;
+    align-self: center;
+    gap: 0;
+  }
+
+  .nav-icon,
+  .toggle-icon {
+    width: 24px;
+    min-width: 24px;
+    font-size: 20px;
+  }
+
+  .toggle-btn {
+    margin-top: auto;
+  }
+
+  /* 모바일 본문 여백 */
+  .content {
+    width: calc(100vw - 56px);
+    padding: 22px 16px 42px;
+    overflow-x: hidden;
+  }
+
+  .top-header {
+    margin-bottom: 26px;
+  }
+
+  .hero-section {
+    margin-bottom: 30px;
+  }
+
+  .hero-section h1 {
+    font-size: 36px;
+    line-height: 1.18;
+    margin-bottom: 8px;
+    word-break: keep-all;
+  }
+
+  .hero-section p {
+    font-size: 18px;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+
+  .section-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .section-header h2,
+  .yarn-list-header h2,
+  .needle-list-header h2 {
+    font-size: 28px;
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .section-header a {
+    font-size: 16px;
+  }
+
+  .quick-access,
+  .recent-tools,
+  .favorite-yarn,
+  .calculator-section,
+  .calculator-page-section,
+  .map-page-section {
+    margin-bottom: 38px;
+  }
+
+  /* 검색창 */
+  .search-input-wrapper,
+  .search-with-button,
+  .map-search-input {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .search-input-wrapper input {
+    height: 48px;
+    padding: 0 14px 0 44px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+
+  .search-icon {
+    left: 15px;
+    font-size: 17px;
+  }
+
+  .search-with-button {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .search-submit-btn {
+    width: 100%;
+    height: 46px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+
+  /* 카드 공통 */
+  .card-container,
+  .tools-overview,
+  .calculator-grid,
+  .yarn-card-container,
+  .needle-card-container,
+  .form-grid,
+  .map-layout-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px;
+  }
+
+  .tool-card,
+  .overview-card,
+  .calculator-panel,
+  .recent-list,
+  .yarn-list,
+  .yarn-form,
+  .map-control-panel,
+  .map-card,
+  .map-result-card,
+  .settings-card,
+  .settings-preview-card {
+    border-radius: 22px;
+    padding: 20px;
+  }
+
+  .tool-card {
+    min-height: 168px;
+  }
+
+  .tool-card h3,
+  .recent-item h3,
+  .yarn-item h3,
+  .yarn-card-info h3,
+  .overview-item h3 {
+    font-size: 22px;
+  }
+
+  .tool-card p,
+  .recent-item p,
+  .yarn-item p,
+  .overview-item p,
+  .empty-text {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .tool-icon,
+  .yarn-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    font-size: 20px;
+  }
+
+  .recent-list {
+    max-height: 320px;
+    padding: 16px;
+  }
+
+  .recent-item,
+  .yarn-item,
+  .overview-item {
+    gap: 14px;
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .overview-title {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .overview-title h2 {
+    font-size: 24px;
+  }
+
+  .overview-title span {
+    font-size: 22px;
+  }
+
+  /* 실/바늘 목록 */
+  .yarn-list-section,
+  .needle-list-section {
+    margin-top: 42px;
+  }
+
+  .yarn-list-header,
+  .needle-list-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .yarn-list-header .add-yarn-btn,
+  .needle-list-header .add-yarn-btn,
+  .add-yarn-btn {
+    width: 100%;
+    min-width: 0;
+    height: 50px;
+    border-radius: 15px;
+    font-size: 17px;
+  }
+
+  .yarn-filter-panel {
+    padding: 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+
+  .filter-row {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .filter-row + .filter-row {
+    margin-top: 14px;
+  }
+
+  .filter-label {
+    width: 100%;
+    min-width: 0;
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .filter-btn {
+    height: 34px;
+    padding: 0 13px;
+    font-size: 14px;
+  }
+
+  .yarn-storage-card,
+  .needle-storage-card {
+    min-height: auto;
+    padding-top: 72px;
+  }
+
+  .yarn-card-actions {
+    top: 18px;
+    right: 18px;
+    gap: 6px;
+  }
+
+  .yarn-edit-btn,
+  .yarn-delete-btn,
+  .needle-edit-btn,
+  .needle-delete-btn {
+    padding: 7px 10px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  .yarn-star-btn,
+  .needle-star-btn {
+    font-size: 26px;
+  }
+
+  .yarn-card-main {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .yarn-card-info p,
+  .needle-storage-card p,
+  .yarn-storage-card > p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .yarn-tag-row,
+  .yarn-storage-card > p {
+    margin-left: 0;
+  }
+
+  .yarn-tag {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  /* 폼 */
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .form-group input {
+    max-width: none;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-save-btn,
+  .cancel-btn,
+  .ruler-action-btn {
+    width: 100%;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+
+  /* 계산기 */
+  .calculator-header {
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .calculator-header h3 {
+    font-size: 22px;
+  }
+
+  .calculator-header p {
+    font-size: 15px;
+  }
+
+  .favorite-btn {
+    font-size: 28px;
+  }
+
+  .tab-menu,
+  .ruler-toolbar {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding: 14px;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: 999px;
+    background: #eee8e3;
+  }
+
+  .tab-btn.active {
+    border-bottom: none;
+    background: #7a6f69;
+    color: #ffffff;
+  }
+
+  .calculator-form {
+    padding: 20px;
+  }
+
+  .result-box {
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .result-box h4 {
+    font-size: 19px;
+  }
+
+  .result-box p {
+    font-size: 15px;
+  }
+
+  /* 모바일 자 */
+  .ruler-stage {
+    padding: 18px;
+  }
+
+  .screen-ruler.horizontal {
+    height: 120px;
+  }
+
+  .screen-ruler.vertical {
+    width: 120px;
+  }
+
+  .credit-card-guide {
+    height: 44px;
+    font-size: 13px;
+  }
+
+  /* 지도 */
+  .map-control-panel {
+    padding: 18px;
+  }
+
+  .map-search-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .map-action-btn,
+  .map-sub-btn {
+    width: 100%;
+    height: 46px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+
+  .map-guide-text {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  #kintlogMap {
+    height: 380px;
+  }
+
+  .map-result-card {
+    max-height: none;
+  }
+
+  .map-place-item {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .map-place-item h3 {
+    font-size: 19px;
+  }
+
+  .map-place-item p {
+    font-size: 14px;
+  }
+
+  .map-place-actions {
+    flex-direction: column;
+  }
+
+  .map-favorite-btn,
+  .map-link-btn {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  /* 설정 */
+  .settings-section {
+    width: 100%;
+    max-width: none;
+    gap: 18px;
+  }
+
+  .settings-card {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .settings-card h2,
+  .settings-preview-card h2 {
+    font-size: 24px;
+  }
+
+  .settings-card p,
+  .settings-preview-card p {
+    font-size: 15px;
+  }
+
+  .font-size-options {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .setting-option-btn {
+    width: 100%;
+    height: 44px;
+    font-size: 15px;
+  }
+
+  .switch {
+    width: 68px;
+    height: 38px;
+  }
+
+  .switch-slider::before {
+    width: 30px;
+    height: 30px;
+    left: 4px;
+    top: 4px;
+  }
+
+  .switch input:checked + .switch-slider::before {
+    transform: translateX(30px);
+  }
+
+  /* 모바일에서 글씨 확대 모드는 본문 위주로만 살짝 */
+  body.font-large p,
+  body.font-large input,
+  body.font-large button,
+  body.font-large label,
+  body.font-large .empty-text {
+    font-size: 1.04em;
+  }
+
+  body.font-xlarge p,
+  body.font-xlarge input,
+  body.font-xlarge button,
+  body.font-xlarge label,
+  body.font-xlarge .empty-text {
+    font-size: 1.08em;
+  }
+}
+
+@media (max-width: 380px) {
+  .content {
+    padding: 18px 12px 36px;
+  }
+
+  .hero-section h1 {
+    font-size: 32px;
+  }
+
+  .hero-section p {
+    font-size: 16px;
+  }
+
+  .tool-card,
+  .overview-card,
+  .calculator-panel,
+  .yarn-form,
+  .map-control-panel,
+  .map-card,
+  .map-result-card,
+  .settings-card,
+  .settings-preview-card {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  #kintlogMap {
+    height: 340px;
+  }
+}
+
+/* 모바일 다크모드 미세 조정 */
+@media (max-width: 600px) {
+  body.dark-mode .sidebar {
+    border-right-color: #4b423d;
+  }
+
+  body.dark-mode .tab-btn {
+    background-color: #3a332f;
+    color: #f5f0eb;
+  }
+
+  body.dark-mode .tab-btn.active {
+    background-color: #a5968d;
+    color: #ffffff;
+  }
+}

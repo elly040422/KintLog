@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KintLog - 설정</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar collapsed" id="sidebar">
+      <div class="sidebar-top">
+        <div class="logo">🧶</div>
+        <span class="logo-text">KnitLog</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn" onclick="location.href='KintLog_main.html'">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">홈</span>
+        </button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_yarn.html'">
+          <span class="nav-icon">🧵</span>
+          <span class="nav-text">실 보관함</span>
+        </button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_needles.html'">
+          <span class="nav-icon">🥢</span>
+          <span class="nav-text">바늘 보관함</span>
+        </button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_tools.html'">
+          <span class="nav-icon">🧰</span>
+          <span class="nav-text">뜨개 도구</span>
+        </button>
+
+        <button class="nav-btn" onclick="location.href='KintLog_map.html'">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-text">뜨개방 지도</span>
+        </button>
+
+        <button class="nav-btn active" onclick="location.href='KintLog_settings.html'">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">설정</span>
+        </button>
+      </nav>
+
+      <button class="toggle-btn" id="toggleSidebar">
+        <span class="toggle-icon">›</span>
+        <span class="toggle-text">접기</span>
+      </button>
+    </aside>
+
+    <main class="content">
+      <section class="hero-section">
+        <h1>설정</h1>
+        <p>화면 테마와 글씨 크기를 조절해요</p>
+      </section>
+
+      <section class="settings-section">
+        <div class="settings-card">
+          <div>
+            <h2>나이트 모드</h2>
+            <p>어두운 배경으로 화면을 전환합니다.</p>
+          </div>
+
+          <label class="switch">
+            <input type="checkbox" id="darkModeToggle">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-card">
+          <div>
+            <h2>글씨 크기</h2>
+            <p>화면이 깨지지 않는 범위에서 글씨 크기를 조절합니다.</p>
+          </div>
+
+          <div class="font-size-options">
+            <button class="setting-option-btn" data-font-size="normal">기본</button>
+            <button class="setting-option-btn" data-font-size="large">조금 크게</button>
+            <button class="setting-option-btn" data-font-size="xlarge">아주 크게</button>
+          </div>
+        </div>
+
+        <div class="settings-preview-card">
+          <h2>미리보기</h2>
+          <p>이 문장으로 현재 글씨 크기와 테마를 확인할 수 있어요.</p>
+          <button class="map-action-btn">예시 버튼</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
