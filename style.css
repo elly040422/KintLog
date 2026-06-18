@@ -557,22 +557,29 @@ body {
 
 .tab-menu {
   display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
   border-bottom: 1px solid #e5e1dd;
 }
 
 .tab-btn {
-  padding: 22px 36px;
+  min-height: 56px;
+  padding: 0 30px;
   border: none;
-  background: transparent;
-  font-size: 24px;
+  border-radius: 999px;
+  background-color: #eee8e3;
+  color: #4b403b;
+  font-size: 23px;
   cursor: pointer;
-  color: #8a817a;
+  transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .tab-btn.active {
-  color: #2f2926;
+  background-color: #7a6f69;
+  color: #ffffff;
   font-weight: 700;
-  border-bottom: 4px solid #7a6f69;
 }
 
 .calculator-form {
@@ -616,11 +623,18 @@ body {
 }
 
 .ruler-toolbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  align-items: center;
+  justify-content: flex-start;
   gap: 12px;
   padding: 24px 36px;
   border-bottom: 1px solid #e5e1dd;
-  flex-wrap: wrap;
+}
+
+.ruler-toolbar .tab-btn {
+  min-width: 110px;
+  border-radius: 999px;
 }
 
 .ruler-stage {
@@ -634,7 +648,8 @@ body {
   position: relative;
   background: linear-gradient(180deg, #ffffff, #f7f3ef);
   border: 1px solid #d8d0ca;
-  border-radius: 18px;
+  border-radius: 24px;
+  overflow: hidden;
   box-shadow:
     0 12px 28px rgba(70, 50, 35, 0.08),
     inset 0 1px 0 rgba(255,255,255,0.9);
@@ -1134,16 +1149,30 @@ body {
 /* ===== Search Button Layout ===== */
 
 .search-with-button {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   width: min(100%, 920px);
   max-width: 920px;
 }
 
+.search-with-button .search-icon {
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  font-size: 22px;
+  line-height: 1;
+  pointer-events: none;
+}
+
 .search-with-button input {
-  flex: 1;
+  width: 100%;
   min-width: 0;
+  padding-left: 62px;
 }
 
 .search-submit-btn {
@@ -1165,14 +1194,32 @@ body {
   transform: translateY(-2px);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .search-with-button {
-    flex-direction: column;
+    grid-template-columns: 1fr;
     align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    max-width: none;
+  }
+
+  .search-with-button .search-icon {
+    top: 28px;
+  }
+
+  .search-with-button input {
+    height: 56px;
+    padding-left: 58px;
+    padding-right: 18px;
+    font-size: 19px;
+    border-radius: 18px;
   }
 
   .search-submit-btn {
     width: 100%;
+    height: 60px;
+    border-radius: 22px;
+    font-size: 21px;
   }
 }
 
@@ -1588,6 +1635,304 @@ body.font-xlarge .filter-label {
   font-size: 26px;
 }
 
+/* ===== Mobile Layout ===== */
+
+@media (max-width: 900px) {
+  .content {
+    padding: 28px 24px 48px;
+  }
+
+  .hero-section {
+    margin-bottom: 36px;
+  }
+
+  .hero-section h1 {
+    font-size: 46px;
+    line-height: 1.15;
+  }
+
+  .hero-section p {
+    font-size: 23px;
+    line-height: 1.55;
+  }
+
+  .section-header,
+  .yarn-list-header,
+  .needle-list-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .section-header h2,
+  .yarn-list-header h2,
+  .needle-list-header h2 {
+    font-size: 36px;
+    white-space: normal;
+  }
+
+  .tools-overview,
+  .calculator-grid,
+  .card-container,
+  .yarn-card-container,
+  .needle-card-container,
+  .form-grid,
+  .map-layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-card,
+  .tool-card,
+  .yarn-form,
+  .map-control-panel,
+  .map-card,
+  .map-result-card,
+  .settings-card,
+  .settings-preview-card,
+  .calculator-panel {
+    border-radius: 24px;
+  }
+
+  .tool-card {
+    min-height: auto;
+    padding: 26px;
+  }
+
+  .tool-card h3,
+  .recent-item h3,
+  .yarn-item h3,
+  .calculator-header h3,
+  .yarn-card-info h3 {
+    font-size: 30px;
+  }
+
+  .tool-card p,
+  .recent-item p,
+  .yarn-item p,
+  .calculator-header p,
+  .result-box p,
+  .overview-item p,
+  .empty-text {
+    font-size: 21px;
+  }
+
+  .map-result-card {
+    max-height: none;
+  }
+
+  #kintlogMap {
+    height: 520px;
+  }
+
+  .map-search-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .map-search-input {
+    min-width: 0;
+  }
+
+  .map-action-btn,
+  .map-sub-btn {
+    width: 100%;
+    height: 58px;
+    border-radius: 20px;
+  }
+
+  .tab-menu {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .tab-menu .tab-btn {
+    flex: 1 1 150px;
+    min-width: 0;
+    min-height: 54px;
+    padding: 0 14px;
+    font-size: 19px;
+    border-radius: 999px;
+  }
+
+  .ruler-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .ruler-toolbar .tab-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 54px;
+    padding: 0 12px;
+    font-size: 18px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .calculator-header {
+    padding: 24px;
+  }
+
+  .calculator-form {
+    padding: 24px;
+  }
+
+  .ruler-stage {
+    padding: 22px 16px;
+    border-radius: 0 0 24px 24px;
+    overflow: auto;
+  }
+
+  .screen-ruler,
+  .screen-ruler.horizontal,
+  .screen-ruler.vertical {
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .sidebar,
+  .sidebar.collapsed {
+    width: 62px;
+    min-width: 62px;
+    padding: 12px 6px;
+  }
+
+  .sidebar-top {
+    justify-content: center;
+    margin-bottom: 22px;
+    padding: 0;
+  }
+
+  .logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    font-size: 20px;
+  }
+
+  .sidebar-nav {
+    gap: 10px;
+  }
+
+  .nav-btn,
+  .toggle-btn,
+  .sidebar.collapsed .nav-btn,
+  .sidebar.collapsed .toggle-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    padding: 0;
+    justify-content: center;
+    align-self: center;
+  }
+
+  .nav-icon,
+  .toggle-icon {
+    width: 28px;
+    min-width: 28px;
+    font-size: 23px;
+  }
+
+  .logo-text,
+  .nav-text,
+  .toggle-text {
+    display: none !important;
+  }
+
+  .content {
+    padding: 22px 14px 42px;
+  }
+
+  .top-header {
+    margin-bottom: 28px;
+  }
+
+  .hero-section h1 {
+    font-size: 40px;
+  }
+
+  .hero-section p {
+    font-size: 21px;
+  }
+
+  .section-header h2,
+  .yarn-list-header h2,
+  .needle-list-header h2 {
+    font-size: 32px;
+  }
+
+  .search-with-button input {
+    height: 54px;
+    font-size: 18px;
+    padding-left: 54px;
+  }
+
+  .search-with-button .search-icon {
+    left: 19px;
+    top: 27px;
+    font-size: 20px;
+  }
+
+  .search-submit-btn {
+    height: 58px;
+    font-size: 20px;
+  }
+
+  .yarn-list-header .add-yarn-btn,
+  .needle-list-header .add-yarn-btn {
+    width: 100%;
+  }
+
+  .yarn-card-main {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .yarn-tag-row,
+  .yarn-storage-card > p {
+    margin-left: 0;
+  }
+
+  .yarn-storage-card,
+  .needle-storage-card {
+    min-height: auto;
+    padding-top: 92px;
+  }
+
+  .filter-row {
+    align-items: flex-start;
+  }
+
+  .filter-label {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 4px;
+  }
+
+  .settings-card {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
+  }
+
+  .font-size-options {
+    justify-content: flex-start;
+  }
+
+  .setting-option-btn {
+    flex: 1;
+    padding: 0 14px;
+  }
+}
+
 /* ===== Dark Mode ===== */
 
 body.dark-mode {
@@ -1771,627 +2116,3 @@ body.dark-mode .ruler-tick span {
   }
 }
 
-/* =========================================================
-   Mobile Layout Polish
-   - 핸드폰 화면 전용 최종 보정
-   - 데스크탑 디자인은 유지하고, 600px 이하에서만 적용
-   ========================================================= */
-
-@media (max-width: 600px) {
-  body {
-    background: linear-gradient(180deg, #faf8f5, #f4f0ea);
-  }
-
-  .layout {
-    display: flex;
-    min-height: 100vh;
-  }
-
-  /* 모바일 사이드바: 더 얇고 미니멀하게 */
-  .sidebar,
-  .sidebar.collapsed {
-    width: 56px;
-    min-width: 56px;
-    height: 100vh;
-    padding: 12px 6px;
-    border-right: 1px solid #e7e0da;
-  }
-
-  .sidebar-top {
-    margin-bottom: 18px;
-    padding: 0;
-    justify-content: center;
-  }
-
-  .logo {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    font-size: 18px;
-  }
-
-  .logo-text,
-  .nav-text,
-  .toggle-text {
-    display: none !important;
-  }
-
-  .sidebar-nav {
-    gap: 8px;
-  }
-
-  .nav-btn,
-  .toggle-btn,
-  .sidebar.collapsed .nav-btn,
-  .sidebar.collapsed .toggle-btn {
-    width: 42px;
-    height: 42px;
-    padding: 0;
-    border-radius: 12px;
-    justify-content: center;
-    align-self: center;
-    gap: 0;
-  }
-
-  .nav-icon,
-  .toggle-icon {
-    width: 24px;
-    min-width: 24px;
-    font-size: 20px;
-  }
-
-  .toggle-btn {
-    margin-top: auto;
-  }
-
-  /* 모바일 본문 여백 */
-  .content {
-    width: calc(100vw - 56px);
-    padding: 22px 16px 42px;
-    overflow-x: hidden;
-  }
-
-  .top-header {
-    margin-bottom: 26px;
-  }
-
-  .hero-section {
-    margin-bottom: 30px;
-  }
-
-  .hero-section h1 {
-    font-size: 36px;
-    line-height: 1.18;
-    margin-bottom: 8px;
-    word-break: keep-all;
-  }
-
-  .hero-section p {
-    font-size: 18px;
-    line-height: 1.45;
-    word-break: keep-all;
-  }
-
-  .section-header {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 18px;
-  }
-
-  .section-header h2,
-  .yarn-list-header h2,
-  .needle-list-header h2 {
-    font-size: 28px;
-    line-height: 1.25;
-    white-space: normal;
-  }
-
-  .section-header a {
-    font-size: 16px;
-  }
-
-  .quick-access,
-  .recent-tools,
-  .favorite-yarn,
-  .calculator-section,
-  .calculator-page-section,
-  .map-page-section {
-    margin-bottom: 38px;
-  }
-
-  /* 검색창 */
-  .search-input-wrapper,
-  .search-with-button,
-  .map-search-input {
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-  }
-
-  .search-input-wrapper input {
-    height: 48px;
-    padding: 0 14px 0 44px;
-    border-radius: 14px;
-    font-size: 16px;
-  }
-
-  .search-icon {
-    left: 15px;
-    font-size: 17px;
-  }
-
-  .search-with-button {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .search-submit-btn {
-    width: 100%;
-    height: 46px;
-    border-radius: 14px;
-    font-size: 16px;
-  }
-
-  /* 카드 공통 */
-  .card-container,
-  .tools-overview,
-  .calculator-grid,
-  .yarn-card-container,
-  .needle-card-container,
-  .form-grid,
-  .map-layout-grid {
-    grid-template-columns: 1fr !important;
-    gap: 18px;
-  }
-
-  .tool-card,
-  .overview-card,
-  .calculator-panel,
-  .recent-list,
-  .yarn-list,
-  .yarn-form,
-  .map-control-panel,
-  .map-card,
-  .map-result-card,
-  .settings-card,
-  .settings-preview-card {
-    border-radius: 22px;
-    padding: 20px;
-  }
-
-  .tool-card {
-    min-height: 168px;
-  }
-
-  .tool-card h3,
-  .recent-item h3,
-  .yarn-item h3,
-  .yarn-card-info h3,
-  .overview-item h3 {
-    font-size: 22px;
-  }
-
-  .tool-card p,
-  .recent-item p,
-  .yarn-item p,
-  .overview-item p,
-  .empty-text {
-    font-size: 16px;
-    line-height: 1.45;
-  }
-
-  .tool-icon,
-  .yarn-icon {
-    width: 50px;
-    height: 50px;
-    border-radius: 16px;
-    font-size: 20px;
-  }
-
-  .recent-list {
-    max-height: 320px;
-    padding: 16px;
-  }
-
-  .recent-item,
-  .yarn-item,
-  .overview-item {
-    gap: 14px;
-    padding: 14px;
-    border-radius: 16px;
-  }
-
-  .overview-title {
-    gap: 10px;
-    margin-bottom: 18px;
-  }
-
-  .overview-title h2 {
-    font-size: 24px;
-  }
-
-  .overview-title span {
-    font-size: 22px;
-  }
-
-  /* 실/바늘 목록 */
-  .yarn-list-section,
-  .needle-list-section {
-    margin-top: 42px;
-  }
-
-  .yarn-list-header,
-  .needle-list-header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 14px;
-  }
-
-  .yarn-list-header .add-yarn-btn,
-  .needle-list-header .add-yarn-btn,
-  .add-yarn-btn {
-    width: 100%;
-    min-width: 0;
-    height: 50px;
-    border-radius: 15px;
-    font-size: 17px;
-  }
-
-  .yarn-filter-panel {
-    padding: 16px;
-    border-radius: 20px;
-    margin-bottom: 24px;
-  }
-
-  .filter-row {
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .filter-row + .filter-row {
-    margin-top: 14px;
-  }
-
-  .filter-label {
-    width: 100%;
-    min-width: 0;
-    font-size: 15px;
-    margin-bottom: 2px;
-  }
-
-  .filter-btn {
-    height: 34px;
-    padding: 0 13px;
-    font-size: 14px;
-  }
-
-  .yarn-storage-card,
-  .needle-storage-card {
-    min-height: auto;
-    padding-top: 72px;
-  }
-
-  .yarn-card-actions {
-    top: 18px;
-    right: 18px;
-    gap: 6px;
-  }
-
-  .yarn-edit-btn,
-  .yarn-delete-btn,
-  .needle-edit-btn,
-  .needle-delete-btn {
-    padding: 7px 10px;
-    font-size: 13px;
-    border-radius: 10px;
-  }
-
-  .yarn-star-btn,
-  .needle-star-btn {
-    font-size: 26px;
-  }
-
-  .yarn-card-main {
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .yarn-card-info p,
-  .needle-storage-card p,
-  .yarn-storage-card > p {
-    font-size: 15px;
-    line-height: 1.5;
-  }
-
-  .yarn-tag-row,
-  .yarn-storage-card > p {
-    margin-left: 0;
-  }
-
-  .yarn-tag {
-    padding: 6px 10px;
-    font-size: 13px;
-  }
-
-  /* 폼 */
-  .form-group {
-    margin-bottom: 18px;
-  }
-
-  .form-group label {
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-
-  .form-group input {
-    max-width: none;
-    height: 48px;
-    border-radius: 14px;
-    font-size: 16px;
-  }
-
-  .form-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .form-save-btn,
-  .cancel-btn,
-  .ruler-action-btn {
-    width: 100%;
-    height: 48px;
-    border-radius: 14px;
-    font-size: 16px;
-  }
-
-  /* 계산기 */
-  .calculator-header {
-    padding: 20px;
-    gap: 14px;
-  }
-
-  .calculator-header h3 {
-    font-size: 22px;
-  }
-
-  .calculator-header p {
-    font-size: 15px;
-  }
-
-  .favorite-btn {
-    font-size: 28px;
-  }
-
-  .tab-menu,
-  .ruler-toolbar {
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    padding: 14px;
-    gap: 8px;
-  }
-
-  .tab-btn {
-    flex: 0 0 auto;
-    padding: 12px 14px;
-    font-size: 15px;
-    border-radius: 999px;
-    background: #eee8e3;
-  }
-
-  .tab-btn.active {
-    border-bottom: none;
-    background: #7a6f69;
-    color: #ffffff;
-  }
-
-  .calculator-form {
-    padding: 20px;
-  }
-
-  .result-box {
-    margin-top: 22px;
-    padding: 18px;
-    border-radius: 18px;
-  }
-
-  .result-box h4 {
-    font-size: 19px;
-  }
-
-  .result-box p {
-    font-size: 15px;
-  }
-
-  /* 모바일 자 */
-  .ruler-stage {
-    padding: 18px;
-  }
-
-  .screen-ruler.horizontal {
-    height: 120px;
-  }
-
-  .screen-ruler.vertical {
-    width: 120px;
-  }
-
-  .credit-card-guide {
-    height: 44px;
-    font-size: 13px;
-  }
-
-  /* 지도 */
-  .map-control-panel {
-    padding: 18px;
-  }
-
-  .map-search-row {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-  }
-
-  .map-action-btn,
-  .map-sub-btn {
-    width: 100%;
-    height: 46px;
-    border-radius: 14px;
-    font-size: 16px;
-  }
-
-  .map-guide-text {
-    font-size: 14px;
-    line-height: 1.45;
-  }
-
-  #kintlogMap {
-    height: 380px;
-  }
-
-  .map-result-card {
-    max-height: none;
-  }
-
-  .map-place-item {
-    padding: 16px;
-    border-radius: 18px;
-  }
-
-  .map-place-item h3 {
-    font-size: 19px;
-  }
-
-  .map-place-item p {
-    font-size: 14px;
-  }
-
-  .map-place-actions {
-    flex-direction: column;
-  }
-
-  .map-favorite-btn,
-  .map-link-btn {
-    width: 100%;
-    padding: 10px 12px;
-    font-size: 14px;
-  }
-
-  /* 설정 */
-  .settings-section {
-    width: 100%;
-    max-width: none;
-    gap: 18px;
-  }
-
-  .settings-card {
-    grid-template-columns: 1fr;
-    align-items: flex-start;
-    gap: 18px;
-  }
-
-  .settings-card h2,
-  .settings-preview-card h2 {
-    font-size: 24px;
-  }
-
-  .settings-card p,
-  .settings-preview-card p {
-    font-size: 15px;
-  }
-
-  .font-size-options {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .setting-option-btn {
-    width: 100%;
-    height: 44px;
-    font-size: 15px;
-  }
-
-  .switch {
-    width: 68px;
-    height: 38px;
-  }
-
-  .switch-slider::before {
-    width: 30px;
-    height: 30px;
-    left: 4px;
-    top: 4px;
-  }
-
-  .switch input:checked + .switch-slider::before {
-    transform: translateX(30px);
-  }
-
-  /* 모바일에서 글씨 확대 모드는 본문 위주로만 살짝 */
-  body.font-large p,
-  body.font-large input,
-  body.font-large button,
-  body.font-large label,
-  body.font-large .empty-text {
-    font-size: 1.04em;
-  }
-
-  body.font-xlarge p,
-  body.font-xlarge input,
-  body.font-xlarge button,
-  body.font-xlarge label,
-  body.font-xlarge .empty-text {
-    font-size: 1.08em;
-  }
-}
-
-@media (max-width: 380px) {
-  .content {
-    padding: 18px 12px 36px;
-  }
-
-  .hero-section h1 {
-    font-size: 32px;
-  }
-
-  .hero-section p {
-    font-size: 16px;
-  }
-
-  .tool-card,
-  .overview-card,
-  .calculator-panel,
-  .yarn-form,
-  .map-control-panel,
-  .map-card,
-  .map-result-card,
-  .settings-card,
-  .settings-preview-card {
-    padding: 16px;
-    border-radius: 20px;
-  }
-
-  #kintlogMap {
-    height: 340px;
-  }
-}
-
-/* 모바일 다크모드 미세 조정 */
-@media (max-width: 600px) {
-  body.dark-mode .sidebar {
-    border-right-color: #4b423d;
-  }
-
-  body.dark-mode .tab-btn {
-    background-color: #3a332f;
-    color: #f5f0eb;
-  }
-
-  body.dark-mode .tab-btn.active {
-    background-color: #a5968d;
-    color: #ffffff;
-  }
-}
