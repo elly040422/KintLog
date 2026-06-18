@@ -1348,11 +1348,7 @@ function renderMapMarkers(places) {
 function searchYarnShops(keyword) {
   if (!kakaoPlaces || !keyword.trim()) return;
 
-  const finalKeyword = keyword.includes("뜨개")
-    ? keyword
-    : `${keyword} 뜨개방`;
-
-  kakaoPlaces.keywordSearch(finalKeyword, (data, status) => {
+  kakaoPlaces.keywordSearch(keyword.trim(), (data, status) => {
     if (status === kakao.maps.services.Status.OK) {
       currentMapResults = data;
       renderMapMarkers(data);
@@ -1364,7 +1360,6 @@ function searchYarnShops(keyword) {
     }
   });
 }
-
 function searchNearbyYarnShops() {
   if (!navigator.geolocation) {
     alert("현재 위치 기능을 지원하지 않는 브라우저예요.");
